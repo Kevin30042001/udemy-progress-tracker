@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Udemy Progress Tracker",
+  "version": "1.1",
+  "description": "Captura tu progreso de cursos en Udemy y lo sincroniza con tu tracker personal.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.udemy.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.udemy.com/home/*",
+        "https://www.udemy.com/courses/*",
+        "https://www.udemy.com/course/*/learn/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
